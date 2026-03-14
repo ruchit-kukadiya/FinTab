@@ -1,0 +1,88 @@
+﻿@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 210 40% 98%;
+  --foreground: 222 47% 10%;
+  --card: 0 0% 100%;
+  --card-foreground: 222 47% 10%;
+  --primary: 216 100% 47%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 222 43% 11%;
+  --secondary-foreground: 210 40% 98%;
+  --muted: 210 33% 96%;
+  --muted-foreground: 215 16% 38%;
+  --border: 214 26% 90%;
+  --input: 214 26% 88%;
+  --success: 158 81% 31%;
+  --warning: 34 90% 42%;
+  --error: 0 72% 48%;
+  --destructive: 0 72% 48%;
+  --radius: 0.95rem;
+}
+
+.dark {
+  --background: 222 47% 8%;
+  --foreground: 210 40% 98%;
+  --card: 222 47% 10%;
+  --card-foreground: 210 40% 98%;
+  --primary: 214 100% 60%;
+  --primary-foreground: 222 47% 8%;
+  --secondary: 214 32% 91%;
+  --secondary-foreground: 222 47% 10%;
+  --muted: 222 28% 16%;
+  --muted-foreground: 215 20% 68%;
+  --border: 217 20% 22%;
+  --input: 217 20% 22%;
+  --success: 158 64% 42%;
+  --warning: 38 95% 58%;
+  --error: 0 82% 64%;
+  --destructive: 0 82% 64%;
+}
+
+* {
+  @apply border-border;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  @apply bg-background text-foreground antialiased;
+  background-image:
+    radial-gradient(1200px 380px at 8% -8%, rgba(15, 107, 255, 0.14), transparent),
+    radial-gradient(900px 300px at 96% 0%, rgba(16, 185, 129, 0.1), transparent);
+}
+
+:focus-visible {
+  outline: 2px solid hsl(var(--primary));
+  outline-offset: 2px;
+}
+
+.glass {
+  backdrop-filter: blur(12px);
+  background: color-mix(in srgb, hsl(var(--card)) 86%, transparent);
+}
+
+.fintech-card {
+  @apply rounded-xl border border-border/80 bg-card shadow-card;
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(90deg, hsl(var(--muted)) 25%, hsl(var(--background)) 50%, hsl(var(--muted)) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite linear;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
